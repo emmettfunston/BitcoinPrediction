@@ -1,0 +1,41 @@
+{
+  "selection_rule": "highest mean balanced accuracy over dev1 to dev3, ties go to the earlier grid entry",
+  "chosen_hyperparameters": {
+    "linear_svm": {
+      "C": 0.0001
+    },
+    "logreg": {
+      "C": 0.01
+    },
+    "tree": {
+      "max_depth": 3,
+      "min_samples_leaf": 500
+    }
+  },
+  "features": [
+    "ret_1",
+    "ret_4",
+    "ret_16",
+    "ma_dist_4",
+    "ma_dist_16",
+    "vol_4",
+    "vol_16",
+    "body",
+    "range",
+    "rel_volume"
+  ],
+  "svm_calibration": "Platt sigmoid fitted on pooled out of sample development fold SVM scores (months 5 to 10)",
+  "probabilities": {
+    "logreg": "raw predict_proba",
+    "tree": "raw leaf frequencies"
+  },
+  "confidence_bins": [
+    0.5,
+    0.51,
+    0.52,
+    0.54,
+    0.57,
+    1.0
+  ],
+  "reliability_bins": "10 equal count bins of p_up"
+}

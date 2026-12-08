@@ -1,0 +1,17 @@
+{
+  "start_capital": 10000.0,
+  "costs_bps_per_side": [
+    0,
+    2,
+    5,
+    10
+  ],
+  "confidence_rule": "w = max(0, 2p - 1)",
+  "fixed_fraction_per_model": {
+    "logreg": 0.03393877859261594,
+    "linear_svm": 0.043764896724730815,
+    "tree": 0.09196639305571612
+  },
+  "fixed_fraction_source": "mean confidence sized weight over development period up calls (months 5 to 10)",
+  "execution": "rebalance at target candle open, mark at target candle close, liquidate at final close"
+}
