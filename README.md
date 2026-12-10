@@ -11,6 +11,7 @@ Are their confidence values trustworthy, and does sizing trades by confidence he
 | `02_features_and_labels.ipynb` | Builds 10 trailing features, the next candle label, and the chronological folds |
 | `03_models_and_calibration.ipynb` | Baselines, logistic regression, linear SVM and decision tree, tuned on the development folds, then calibration and the prediction ledger |
 | `04_trading_and_results.ipynb` | Long or cash simulation with costs, comparing fixed size with confidence size |
+| `05_extended_features_and_models.ipynb` | 23 more features, random forest and gradient boosting, selective trading thresholds, and a new untouched test on November 2026 |
 
 Outputs: `data/prediction_ledger.parquet` (one row per model per prediction), tables in `results/`,
 figures in `results/figures/`.
@@ -57,9 +58,30 @@ in both periods, and lost for the tree in both. But the gross edge is under 1 ba
 traded, so every strategy loses money at every positive cost level tested (2, 5 and 10 bps per
 side). In most cases confidence sizing loses more, because it trades more.
 
+## Extended experiments (notebook 05)
+
+Months 11 and 12 had already been used as the test, so notebook 05 turns them into a fourth
+development fold and uses **November 2026** as a new final test that nothing was tuned on.
+
+* **Features:** 23 new features for velocity and acceleration, candle structure (wicks and where the
+  close sits in the range), volume pressure, support and resistance (distance to the daily and weekly
+  high and low, and to the nearest $1,000 level), and time of day. A truncation test confirms none of
+  them use future candles.
+* **Models:** logistic regression, random forest and gradient boosted trees, each with the original
+  10 features and with all 33. No deep learning.
+* **Direction:** the extended features added only 0.1 to 0.2 points in development, and the tree
+  ensembles did no better than logistic regression. In November, five of six models scored 52.4 to
+  52.6% balanced accuracy, above the noise band around 50%, so the small signal held up on new data.
+* **Most useful new features:** where the close sits in the candle's range, the weekend flag and time
+  of day. Support and resistance and acceleration added almost nothing.
+* **Trading:** even buying only above 60% confidence and selling with a gap below it, no rule made
+  money in development at 5 bps per side, so every frozen rule was to stay in cash. The best rules
+  roughly broke even at 2 bps. A longer prediction horizon (1 or 4 hours) is the most promising next step.
+
 ## Caveats
 
-* One year, one asset, one exchange, and one test window of two months.
+* One year, one asset, one exchange, and test windows of two months (notebook 03) and one month
+  (notebook 05).
 * The test period has been looked at once. Changing features, models or trading rules after seeing
   it and reporting the same test numbers again would no longer be a clean out of sample result.
 * Fills at the candle open are an approximation. Real slippage and fees for a retail account are

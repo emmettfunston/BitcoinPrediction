@@ -1,0 +1,96 @@
+{
+  "selection_rule": "highest mean balanced accuracy over dev1 to dev4, ties go to the earlier grid entry",
+  "combinations_tried": 24,
+  "chosen": {
+    "gradient_boosting_base": {
+      "family": "gradient_boosting",
+      "features": "base",
+      "params": {
+        "max_iter": 100,
+        "max_leaf_nodes": 7
+      }
+    },
+    "logreg_base": {
+      "family": "logreg",
+      "features": "base",
+      "params": {
+        "C": 0.001
+      }
+    },
+    "random_forest_base": {
+      "family": "random_forest",
+      "features": "base",
+      "params": {
+        "max_depth": 12,
+        "min_samples_leaf": 100
+      }
+    },
+    "gradient_boosting_extended": {
+      "family": "gradient_boosting",
+      "features": "extended",
+      "params": {
+        "max_iter": 300,
+        "max_leaf_nodes": 7
+      }
+    },
+    "logreg_extended": {
+      "family": "logreg",
+      "features": "extended",
+      "params": {
+        "C": 0.001
+      }
+    },
+    "random_forest_extended": {
+      "family": "random_forest",
+      "features": "extended",
+      "params": {
+        "max_depth": 12,
+        "min_samples_leaf": 100
+      }
+    }
+  },
+  "trading_rules": {
+    "gradient_boosting_base": {
+      "t_in": null,
+      "t_out": null,
+      "dev_net_return": 0.0,
+      "note": "no rule made money, stay in cash"
+    },
+    "logreg_base": {
+      "t_in": null,
+      "t_out": null,
+      "dev_net_return": 0.0,
+      "note": "no rule made money, stay in cash"
+    },
+    "random_forest_base": {
+      "t_in": null,
+      "t_out": null,
+      "dev_net_return": 0.0,
+      "note": "no rule made money, stay in cash"
+    },
+    "gradient_boosting_extended": {
+      "t_in": null,
+      "t_out": null,
+      "dev_net_return": 0.0,
+      "note": "no rule made money, stay in cash"
+    },
+    "logreg_extended": {
+      "t_in": null,
+      "t_out": null,
+      "dev_net_return": 0.0,
+      "note": "no rule made money, stay in cash"
+    },
+    "random_forest_extended": {
+      "t_in": null,
+      "t_out": null,
+      "dev_net_return": 0.0,
+      "note": "no rule made money, stay in cash"
+    }
+  },
+  "trading_rule_cost_bps": 5,
+  "primary_model": "random_forest_extended",
+  "test_period": [
+    "2026-11-01T00:00:00+00:00",
+    "2026-12-01T00:00:00+00:00"
+  ]
+}
