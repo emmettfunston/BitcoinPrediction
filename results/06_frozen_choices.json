@@ -1,0 +1,107 @@
+{
+  "selection_rule": "highest pooled balanced accuracy over Nov 2024 to Oct 2025, per horizon and model",
+  "combinations_tried": 15,
+  "chosen": {
+    "15m_logreg": {
+      "horizon": "15m",
+      "family": "logreg",
+      "params": {
+        "C": 0.1
+      }
+    },
+    "15m_gradient_boosting": {
+      "horizon": "15m",
+      "family": "gradient_boosting",
+      "params": {
+        "max_leaf_nodes": 7
+      }
+    },
+    "1h_logreg": {
+      "horizon": "1h",
+      "family": "logreg",
+      "params": {
+        "C": 0.1
+      }
+    },
+    "1h_gradient_boosting": {
+      "horizon": "1h",
+      "family": "gradient_boosting",
+      "params": {
+        "max_leaf_nodes": 7
+      }
+    },
+    "4h_logreg": {
+      "horizon": "4h",
+      "family": "logreg",
+      "params": {
+        "C": 0.001
+      }
+    },
+    "4h_gradient_boosting": {
+      "horizon": "4h",
+      "family": "gradient_boosting",
+      "params": {
+        "max_leaf_nodes": 15
+      }
+    }
+  },
+  "trading_rules": {
+    "15m_logreg": {
+      "t_in": null,
+      "t_out": null,
+      "dev_net_return": 0.0,
+      "note": "no rule made money, stay in cash"
+    },
+    "15m_gradient_boosting": {
+      "t_in": null,
+      "t_out": null,
+      "dev_net_return": 0.0,
+      "note": "no rule made money, stay in cash"
+    },
+    "1h_logreg": {
+      "t_in": 0.5,
+      "t_out": 0.47,
+      "dev_net_return": 0.33429490170233067,
+      "dev_trades": 1396,
+      "dev_time_in_market": 0.7231102991550582
+    },
+    "1h_gradient_boosting": {
+      "t_in": null,
+      "t_out": null,
+      "dev_net_return": 0.0,
+      "note": "no rule made money, stay in cash"
+    },
+    "4h_logreg": {
+      "t_in": 0.51,
+      "t_out": 0.48,
+      "dev_net_return": 0.5403381951539794,
+      "dev_trades": 260,
+      "dev_time_in_market": 0.7578803106441298
+    },
+    "4h_gradient_boosting": {
+      "t_in": 0.57,
+      "t_out": 0.55,
+      "dev_net_return": 0.6687512670894,
+      "dev_trades": 588,
+      "dev_time_in_market": 0.25902238465052535
+    }
+  },
+  "trading_rule_cost_bps": 5,
+  "min_trades": 20,
+  "primary": "4h_gradient_boosting",
+  "test_months": [
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11"
+  ]
+}

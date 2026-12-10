@@ -12,6 +12,7 @@ Are their confidence values trustworthy, and does sizing trades by confidence he
 | `03_models_and_calibration.ipynb` | Baselines, logistic regression, linear SVM and decision tree, tuned on the development folds, then calibration and the prediction ledger |
 | `04_trading_and_results.ipynb` | Long or cash simulation with costs, comparing fixed size with confidence size |
 | `05_extended_features_and_models.ipynb` | 23 more features, random forest and gradient boosting, selective trading thresholds, and a new untouched test on November 2026 |
+| `06_horizons_and_history.ipynb` | Two more years of data, 1 hour and 4 hour horizons, monthly walk forward retraining, and a 13 month test |
 
 Outputs: `data/prediction_ledger.parquet` (one row per model per prediction), tables in `results/`,
 figures in `results/figures/`.
@@ -78,10 +79,29 @@ development fold and uses **November 2026** as a new final test that nothing was
   money in development at 5 bps per side, so every frozen rule was to stay in cash. The best rules
   roughly broke even at 2 bps. A longer prediction horizon (1 or 4 hours) is the most promising next step.
 
+## Longer horizons and more history (notebook 06)
+
+Notebook 06 adds two more years of candles (from November 2023) and predicts the price 15 minutes,
+1 hour and 4 hours ahead. Models are retrained every month on all earlier data. Every setting and
+trading threshold is chosen on November 2024 to October 2025, then tested once on November 2025 to
+November 2026 (13 months).
+
+* **4 hours, gradient boosting:** the strongest result. 53.9% balanced accuracy over the test year
+  (about 3.7 standard errors above 50%), and +5.8% before costs while holding BTC only 23% of the time
+  in a year when buy and hold lost 46%. With 518 trades, costs of 5 bps per side turned this into −18%.
+* **1 hour:** best in development (53.5%) but fell to 51 to 52% in the test year.
+* **15 minutes:** above 50% in every one of the 25 walk forward months (52.6% over the test year), but
+  worth well under 1 bp per trade, so it cannot pay for realistic costs.
+* **Timing check:** some development profits came simply from being in the market during a rising
+  year. Comparing held periods with cash periods removes that effect, and only the 4 hour gradient
+  boosting model kept a positive difference in the test year, which was not statistically clear.
+
 ## Caveats
 
-* One year, one asset, one exchange, and test windows of two months (notebook 03) and one month
-  (notebook 05).
+* One asset and one exchange. Test windows are two months (notebook 03), one month (notebook 05) and
+  13 months (notebook 06).
+* The notebook 06 test year overlaps the period studied in notebooks 01 to 05, so it is not perfectly
+  blind, although no setting or threshold was tuned on it.
 * The test period has been looked at once. Changing features, models or trading rules after seeing
   it and reporting the same test numbers again would no longer be a clean out of sample result.
 * Fills at the candle open are an approximation. Real slippage and fees for a retail account are
